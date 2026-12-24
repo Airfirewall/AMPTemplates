@@ -324,21 +324,6 @@
         }
     },
     {
-        "DisplayName": "Storage Multiplier Tech Yard",
-        "Category": "TerraTech Worlds:stadia_controller",
-        "Subcategory": "Gameplay:joystick:2",
-        "Description": "If set, players can access blocks/parts when tech is away from the tech yard",
-        "Keywords": "block,part,techyard,storage,PlayerTechyardStorage",
-        "FieldName": "PlayerTechyardStorage",
-        "InputType": "enum",
-        "ParamFieldName": "$.PlanetSettings.Details.PlayerTechyardStorage",
-        "DefaultValue": "1",
-        "EnumValues": {
-            "1": "1X",
-            "2": "2X"
-        }
-    },
-    {
         "DisplayName": "Tech Power Regeneration Rate",
         "Category": "TerraTech Worlds:stadia_controller",
         "Subcategory": "Gameplay:joystick:2",
@@ -528,7 +513,7 @@
         "DisplayName": "Player Tech Damage - Creative Mode Only",
         "Category": "TerraTech Worlds:stadia_controller",
         "Subcategory": "Creative Mode:tune:3",
-        "Description": "If set, all damage to tech is disabled.",
+        "Description": "If set, all damage to players tech is disabled.",
         "Keywords": "damage,creative,CreativeMode,PlayerTakesDamage",
         "FieldName": "PlayerTakesDamage",
         "InputType": "checkbox",
