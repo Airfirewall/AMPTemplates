@@ -61,13 +61,13 @@
         "Description": "Sets the password required for players to join the server. Default is no password",
         "Keywords": "password,server",
         "FieldName": "Password",
-        "InputType": "password",
+        "InputType": "Password",
         "ParamFieldName": "$.Password",
         "DefaultValue": "",
         "EnumValues": {}
     },
     {
-        "DisplayName": "Backup Count",
+        "DisplayName": "Maximum Backup Count",
         "Category": "TerraTech Worlds:stadia_controller",
         "Subcategory": "Server:dns:1",
         "Description": "Sets the maximum number of backups",
@@ -96,7 +96,36 @@
         "EnumValues": {}
     },
     {
-        "DisplayName": "Day Length",
+        "DisplayName": "Starting Map/planet",
+        "Category": "TerraTech Worlds:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Name of of the planet to launch",
+        "Keywords": "map,world,planet",
+        "FieldName": "Map",
+        "InputType": "enum",
+        "ParamFieldName": "$.Map",
+        "DefaultValue": "Niburu",
+        "EnumValues": {
+            "Niburu": "Niburu (default)",
+            "Phaeton": "Phaeton"
+        }
+    },
+    {
+        "DisplayName": "Save File Name",
+        "Category": "TerraTech Worlds:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Name of the save file to create or load",
+        "Keywords": "save,world",
+        "FieldName": "Slot",
+        "InputType": "text",
+        "ParamFieldName": "$.Slot",
+        "DefaultValue": "",
+        "Placeholder": "Enter save file name",
+        "SkipIfEmpty": true,
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Day Cycle Length",
         "Category": "TerraTech Worlds:stadia_controller",
         "Subcategory": "Gameplay:joystick:2",
         "Description": "Sets how long the day cycle is",
@@ -144,22 +173,6 @@
             "0": "No techs",
             "1": "Player techs (default)",
             "3": "Player and enemy techs"
-        }
-    },
-    {
-        "DisplayName": "Resource Toughness",
-        "Category": "TerraTech Worlds:stadia_controller",
-        "Subcategory": "Gameplay:joystick:2",
-        "Description": "Sets the amount of health flora and mineral deposits have",
-        "Keywords": "resource,toughness,health,flora,deposits,ResourceToughness",
-        "FieldName": "ResourceToughness",
-        "InputType": "enum",
-        "ParamFieldName": "$.PlanetSettings.Details.ResourceToughness",
-        "DefaultValue": "1",
-        "EnumValues": {
-            "0.7": "Low",
-            "1": "Normal",
-            "1.5": "High"
         }
     },
     {
@@ -282,7 +295,7 @@
         "DisplayName": "Rising Cost of Block Licensing",
         "Category": "TerraTech Worlds:stadia_controller",
         "Subcategory": "Gameplay:joystick:2",
-        "Description": "If set, enables rising cost of licensing blocks/parts",
+        "Description": "If set, licensing costs of blocks increase with each purchase",
         "Keywords": "block,part,licensing,techyard,StaticBlockPurchaseProgression",
         "FieldName": "StaticBlockPurchaseProgression",
         "InputType": "checkbox",
@@ -294,10 +307,10 @@
         }
     },
     {
-        "DisplayName": "Percent of Discount to Block Licensing",
+        "DisplayName": "Block Licensing Discount",
         "Category": "TerraTech Worlds:stadia_controller",
         "Subcategory": "Gameplay:joystick:2",
-        "Description": "Discount given to block licensing",
+        "Description": "Sets the percentage discount applied to block licensing costs",
         "Keywords": "block,part,discount,licensing,techyard,BlockPurchaseDiscountPercent",
         "FieldName": "BlockPurchaseDiscountPercent",
         "InputType": "number",
@@ -468,37 +481,37 @@
         "DisplayName": "Hazard Damage - Creative Mode Only",
         "Category": "TerraTech Worlds:stadia_controller",
         "Subcategory": "Creative Mode:tune:3",
-        "Description": "If set, elemental hazards like corrosion, cold, and heat will be disabled.",
+        "Description": "If set, environmental hazards such as corrosion, cold, and heat can damage player techs.",
         "Keywords": "hazards,creative,CreativeMode,HazardsEnabled",
         "FieldName": "HazardsEnabled",
         "InputType": "checkbox",
         "ParamFieldName": "$.PlanetSettings.Details.HazardsEnabled",
-        "DefaultValue": "false",
+        "DefaultValue": "true",
         "EnumValues": {
-            "False": "true",
-            "True": "false"
+            "False": "false",
+            "True": "true"
         }
     },
     {
         "DisplayName": "Enemy Spawns - Creative Mode Only",
         "Category": "TerraTech Worlds:stadia_controller",
         "Subcategory": "Creative Mode:tune:3",
-        "Description": "If set, disables enemy techs from spawning.",
+        "Description": "If set, enemy techs will spawn in the world",
         "Keywords": "enemy,spawns,enemies,hazards,creative,CreativeMode,EnemiesEnabled",
         "FieldName": "EnemiesEnabled",
         "InputType": "checkbox",
         "ParamFieldName": "$.PlanetSettings.Details.EnemiesEnabled",
-        "DefaultValue": "false",
+        "DefaultValue": "true",
         "EnumValues": {
-            "False": "true",
-            "True": "false"
+            "False": "false",
+            "True": "true"
         }
     },
     {
-        "DisplayName": "Unlimied Blocks/Weapons - Creative Mode Only",
+        "DisplayName": "Unlimited Blocks/Weapons - Creative Mode Only",
         "Category": "TerraTech Worlds:stadia_controller",
         "Subcategory": "Creative Mode:tune:3",
-        "Description": "If set, all blocks and weapons are accessible.",
+        "Description": "If set, all blocks and weapons are accessible",
         "Keywords": "unlimited,block,part,creative,CreativeMode,BlocksUnlimited",
         "FieldName": "BlocksUnlimited",
         "InputType": "checkbox",
@@ -513,15 +526,15 @@
         "DisplayName": "Player Tech Damage - Creative Mode Only",
         "Category": "TerraTech Worlds:stadia_controller",
         "Subcategory": "Creative Mode:tune:3",
-        "Description": "If set, all damage to players tech is disabled.",
+        "Description": "If set, player techs can take damage",
         "Keywords": "damage,creative,CreativeMode,PlayerTakesDamage",
         "FieldName": "PlayerTakesDamage",
         "InputType": "checkbox",
         "ParamFieldName": "$.PlanetSettings.Details.PlayerTakesDamage",
-        "DefaultValue": "false",
+        "DefaultValue": "true",
         "EnumValues": {
-            "False": "true",
-            "True": "false"
+            "False": "false",
+            "True": "true"
         }
     }
 ]
